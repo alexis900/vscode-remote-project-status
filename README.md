@@ -188,7 +188,7 @@ La extensión no requiere `sudo`: si un servicio o contenedor necesita privilegi
 
 ## Desarrollo
 
-Requiere **Node 22.12 o superior** (el CI prueba Node 22 y 24). El runtime de la extensión sigue compilándose para Node 18, que es lo que usan las versiones antiguas de VS Code.
+Requiere **Node 26 o superior**, la última LTS activa (26.14.0 «Lithium» a fecha de diciembre de 2026). El CI prueba esa LTS. El runtime de la extensión sigue compilándose para Node 18, que es lo que usan las versiones antiguas de VS Code.
 
 ```bash
 npm install
