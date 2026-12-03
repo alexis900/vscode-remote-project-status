@@ -1,0 +1,416 @@
+{
+  "name": "remote-project-status",
+  "displayName": "Remote Project Status",
+  "description": "Panel de estado y explorador de ficheros de hosts y proyectos remotos por SSH: Git, servicios, contenedores, sistema y logs.",
+  "version": "0.3.0",
+  "publisher": "amartinper",
+  "license": "MIT",
+  "author": "Alejandro Martin Perez",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexis900/vscode-remote-project-status.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alexis900/vscode-remote-project-status/issues"
+  },
+  "homepage": "https://github.com/alexis900/vscode-remote-project-status#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ssh",
+    "remote",
+    "host",
+    "status",
+    "git",
+    "systemd",
+    "docker",
+    "homelab"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:remoteProjectStatus.projects",
+    "onFileSystem:rps-remote"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "remoteProjectStatus",
+          "title": "Hosts remotos",
+          "icon": "media/remote-project.svg"
+        }
+      ]
+    },
+    "views": {
+      "remoteProjectStatus": [
+        {
+          "id": "remoteProjectStatus.projects",
+          "name": "Hosts y proyectos",
+          "icon": "media/remote-project.svg",
+          "contextualTitle": "Remote Project Status"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "remoteProjectStatus.refresh",
+        "title": "Actualizar todos los hosts",
+        "category": "Hosts remotos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "remoteProjectStatus.refreshHost",
+        "title": "Actualizar host",
+        "category": "Hosts remotos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "remoteProjectStatus.refreshProject",
+        "title": "Actualizar proyecto",
+        "category": "Hosts remotos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "remoteProjectStatus.openHostTerminal",
+        "title": "Abrir terminal SSH en el host",
+        "category": "Hosts remotos",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "remoteProjectStatus.openTerminal",
+        "title": "Abrir terminal SSH en el proyecto",
+        "category": "Hosts remotos",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "remoteProjectStatus.openDashboard",
+        "title": "Abrir panel de estado",
+        "category": "Hosts remotos",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "remoteProjectStatus.showLogs",
+        "title": "Ver registros recientes",
+        "category": "Hosts remotos",
+        "icon": "$(output)"
+      },
+      {
+        "command": "remoteProjectStatus.openRemoteFolder",
+        "title": "Abrir carpeta remota en VS Code",
+        "category": "Hosts remotos",
+        "icon": "$(remote-explorer)"
+      },
+      {
+        "command": "remoteProjectStatus.openInExplorer",
+        "title": "Abrir proyecto en el Explorador",
+        "category": "Hosts remotos",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "remoteProjectStatus.removeFromExplorer",
+        "title": "Quitar proyecto del Explorador",
+        "category": "Hosts remotos",
+        "icon": "$(close)"
+      },
+      {
+        "command": "remoteProjectStatus.refreshRemoteFiles",
+        "title": "Refrescar ficheros remotos",
+        "category": "Hosts remotos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "remoteProjectStatus.copySshTarget",
+        "title": "Copiar destino SSH",
+        "category": "Hosts remotos",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "remoteProjectStatus.openSettings",
+        "title": "Configurar hosts remotos",
+        "category": "Hosts remotos",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "remoteProjectStatus.showOutput",
+        "title": "Mostrar salida de diagnóstico",
+        "category": "Hosts remotos",
+        "icon": "$(output)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "remoteProjectStatus.refresh",
+          "when": "view == remoteProjectStatus.projects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "remoteProjectStatus.openDashboard",
+          "when": "view == remoteProjectStatus.projects",
+          "group": "navigation@2"
+        },
+        {
+          "command": "remoteProjectStatus.openSettings",
+          "when": "view == remoteProjectStatus.projects",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "remoteProjectStatus.refreshHost",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.host",
+          "group": "inline@1"
+        },
+        {
+          "command": "remoteProjectStatus.openHostTerminal",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.host",
+          "group": "inline@2"
+        },
+        {
+          "command": "remoteProjectStatus.openDashboard",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.host",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "remoteProjectStatus.copySshTarget",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.host",
+          "group": "2_copy@1"
+        },
+        {
+          "command": "remoteProjectStatus.refreshProject",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "inline@1"
+        },
+        {
+          "command": "remoteProjectStatus.openTerminal",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "inline@2"
+        },
+        {
+          "command": "remoteProjectStatus.openInExplorer",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "inline@3"
+        },
+        {
+          "command": "remoteProjectStatus.openDashboard",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "remoteProjectStatus.showLogs",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "remoteProjectStatus.openRemoteFolder",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "1_actions@3"
+        },
+        {
+          "command": "remoteProjectStatus.openInExplorer",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "3_editor@1"
+        },
+        {
+          "command": "remoteProjectStatus.removeFromExplorer",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "3_editor@2"
+        },
+        {
+          "command": "remoteProjectStatus.refreshRemoteFiles",
+          "when": "view == remoteProjectStatus.projects && viewItem == rps.project",
+          "group": "3_editor@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "remoteProjectStatus.refreshHost",
+          "when": "false"
+        },
+        {
+          "command": "remoteProjectStatus.refreshProject",
+          "when": "false"
+        },
+        {
+          "command": "remoteProjectStatus.openTerminal",
+          "when": "false"
+        },
+        {
+          "command": "remoteProjectStatus.openHostTerminal",
+          "when": "false"
+        },
+        {
+          "command": "remoteProjectStatus.showLogs",
+          "when": "false"
+        },
+        {
+          "command": "remoteProjectStatus.copySshTarget",
+          "when": "false"
+        },
+        {
+          "command": "remoteProjectStatus.openRemoteFolder",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Remote Project Status",
+      "properties": {
+        "remoteProjectStatus.hosts": {
+          "type": "array",
+          "default": [],
+          "order": 1,
+          "markdownDescription": "Hosts SSH a monitorizar y los proyectos que contienen. Cada host se consulta con la configuración de `~/.ssh/config`.",
+          "items": {
+            "type": "object",
+            "required": [
+              "host",
+              "projects"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "markdownDescription": "Identificador estable y único del host. Si se omite se deriva de `label` o de `host`."
+              },
+              "label": {
+                "type": "string",
+                "description": "Nombre visible del host."
+              },
+              "host": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9[][A-Za-z0-9._@:%\\[\\]-]*$",
+                "markdownDescription": "Destino SSH: alias de `~/.ssh/config`, hostname, IP, IPv6 entre corchetes o `usuario@host`. No admite opciones ni espacios."
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535,
+                "description": "Puerto SSH. Si se omite se usa el de la configuración SSH."
+              },
+              "projects": {
+                "type": "array",
+                "default": [],
+                "markdownDescription": "Proyectos dentro de este host. Todos comparten la conexión SSH del host.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "markdownDescription": "Identificador estable y único dentro del host. Si se omite se deriva de `label` o de la ruta."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Nombre visible del proyecto."
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000-\\u001f]*$",
+                      "description": "Ruta absoluta del proyecto en el host remoto."
+                    },
+                    "services": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9@._:\\-]+$"
+                      },
+                      "markdownDescription": "Unidades systemd a comprobar, por ejemplo `neodos-api.service`."
+                    },
+                    "containers": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]*$"
+                      },
+                      "markdownDescription": "Contenedores Docker/Podman a comprobar, por nombre o ID."
+                    },
+                    "processes": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._+\\-]{0,63}$"
+                      },
+                      "markdownDescription": "Nombres exactos de proceso a comprobar con `pgrep -x`, por ejemplo `nginx` o `node`."
+                    },
+                    "logCommand": {
+                      "type": "string",
+                      "maxLength": 2000,
+                      "markdownDescription": "Comando que se ejecuta en el remoto para obtener los logs recientes, con la ruta del proyecto como directorio de trabajo, por ejemplo `journalctl -u neodos-api -n 100 --no-pager` o `tail -n 100 logs/app.log`. Se ejecuta con `sh -c`; trátalo como configuración de confianza."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "remoteProjectStatus.refreshIntervalSeconds": {
+          "type": "integer",
+          "default": 60,
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Intervalo de actualización mientras la vista está visible. 0 desactiva la actualización automática."
+        },
+        "remoteProjectStatus.connectTimeoutSeconds": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Tiempo máximo para establecer la conexión SSH."
+        },
+        "remoteProjectStatus.commandTimeoutSeconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 300,
+          "description": "Tiempo máximo total de cada sondeo remoto."
+        },
+        "remoteProjectStatus.sshExecutable": {
+          "type": "string",
+          "default": "ssh",
+          "description": "Ejecutable SSH a utilizar. Se resuelve con el PATH del sistema."
+        },
+        "remoteProjectStatus.maxLogLines": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Número máximo de líneas de log que se muestran y guardan."
+        },
+        "remoteProjectStatus.notifyOnFailure": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mostrar una notificación cuando falla el sondeo de un proyecto."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "package": "npm run check && npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

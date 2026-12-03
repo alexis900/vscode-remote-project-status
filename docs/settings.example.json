@@ -1,0 +1,24 @@
+{
+  "// 1": "Ejemplo para pegar en los ajustes de usuario de VS Code (settings.json).",
+  "// 2": "Cada host declara la conexión SSH; los proyectos van anidados dentro.",
+  "// 3": "El host debe existir en ~/.ssh/config o ser un hostname/IP accesible sin contraseña.",
+  "remoteProjectStatus.refreshIntervalSeconds": 60,
+  "remoteProjectStatus.hosts": [
+    {
+      "id": "mi-host",
+      "label": "Servidor de casa",
+      "host": "mi-host",
+      "projects": [
+        {
+          "id": "demo",
+          "label": "Demo",
+          "path": "/srv/demo",
+          "services": ["demo-api.service"],
+          "containers": ["demo-api", "demo-db"],
+          "processes": ["demo-server"],
+          "logCommand": "journalctl -u demo-api -n 80 --no-pager"
+        }
+      ]
+    }
+  ]
+}
