@@ -6,7 +6,7 @@ node_modules/**
 dist/*.map
 esbuild.js
 tsconfig.json
-vitest.config.ts
+vitest.config.mts
 docs/**
 *.vsix
 .gitignore
